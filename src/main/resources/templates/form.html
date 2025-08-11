@@ -36,6 +36,16 @@
                     <label th:for = "${#ids.prev('hobbies')}" th:text="${hobby.value}" class="form-check-label"></label>
                 </div>
             </div>
+<!--            좋아하는 과목 선택(한가지만)-->
+            <div>
+                <div>좋아하는 프로그래밍 언어(한 개만 선택하기)</div>
+                <div th:each="lang : ${language}" class="form-check form-check-inline">
+                    <input type="radio" th:field="*{language}" th:value="${lang.name()}" class ="form-check-input">
+                    <label th:for ="${#ids.prev('language')}" th:text="${lang.description}" class="form-check-label"></label>
+
+                </div>
+            </div>
+
             <button class="btn btn-primary" type="submit">전송</button>
         </form>
 </div>

@@ -1,6 +1,8 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.Day;
 import com.example.demo.dto.FormDTO;
+import com.example.demo.dto.Language;
 import lombok.Getter;
 import org.apache.tomcat.util.net.jsse.JSSEUtil;
 import org.springframework.stereotype.Controller;
@@ -28,8 +30,16 @@ public class UserFormController {
         for (String x : dto.getHobbies()) {
             System.out.println(x);
         }
+        dto.setDay(Day.MON);
         model.addAttribute("dto", dto);
         return "/result";
+    }
+
+    //Enum Type 데이터를 @ModelAttribute로 보내기
+    @ModelAttribute("language")
+    private Language[] languages(){
+        return Language.values();
+
     }
 
     // 메서드에 정의된 @ModelAttribute는
@@ -37,19 +47,14 @@ public class UserFormController {
 
     @ModelAttribute("hobbies")
     private Map<String, String> favorite() {
+
         Map<String, String> map = new HashMap<>();
         map.put("movie", "영화보기");
         map.put("music", "음악듣기");
         map.put("running", "러닝");
         map.put("game", "게임하기");
-        return  map;
+        return map;
     }
-
-
-
-
-
-
 
 
     @GetMapping("/getName")
